@@ -1,0 +1,214 @@
+<!-- Outer Background Setup with Bullet Journal Dot Grid Overlay -->
+<div
+  class="min-h-screen w-full bg-[#f4f1ea] flex items-center justify-center p-4 md:p-8 font-sans selection:bg-[#5c4033]/10 selection:text-[#5c4033]"
+  style="
+    background-image: radial-gradient(#dcd4c4 1px, transparent 1px);
+    background-size: 24px 24px;
+  "
+>
+  <!-- A5 Open Journal Two-Page Spread Frame -->
+  <div
+    class="w-full max-w-md lg:max-w-4xl bg-[#fcfaf2] rounded-2xl shadow-xl border border-[#e6dfd3] overflow-hidden grid grid-cols-1 lg:grid-cols-2"
+  >
+    <!-- LEFT PAGE: Core Authentication Input Area -->
+    <div
+      class="p-8 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#e6dfd3] bg-[#fcfaf2]"
+    >
+      <!-- Logo Branding Header Header Section -->
+      <div class="text-center mt-4">
+        <div
+          class="mx-auto w-20 h-20 rounded-full bg-[#fcfaf2] border-2 border-[#5c4033] flex items-center justify-center text-[#5c4033] shadow-sm mb-4"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 100 100"
+            class="w-full h-full transform -rotate-12 opacity-85"
+          >
+            <!-- A path mimicking an asymmetric, imperfect ink brushstroke -->
+            <path
+              d="M 50,12 
+               A 38,38 0 1,1 15,42 
+               C 13,32 18,22 28,16 
+               C 34,12 42,11 48,13"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-dasharray="300"
+              style="stroke-dashoffset: 5; stroke-linejoin: round"
+            />
+
+            <!-- Minimalist balance dot representing focus -->
+            <circle cx="50" cy="50" r="3" fill="currentColor" class="opacity-60" />
+          </svg>
+        </div>
+        <h1 class="text-2xl font-serif font-bold tracking-widest text-[#3e2a20] uppercase">Yori</h1>
+        <p class="text-xs font-serif italic text-[#8c6d53] mt-1">Open your thoughts</p>
+        <div class="w-16 h-[2px] bg-[#5c4033]/30 mx-auto mt-2"></div>
+      </div>
+
+      <!-- Reactive Form Fields Container -->
+      <form
+        [formGroup]="loginForm"
+        (ngSubmit)="onSubmit()"
+        class="mt-10 space-y-5 flex-grow relative z-10"
+      >
+        <!-- Error Alert Layer Box -->
+        <div
+          *ngIf="errorMessage"
+          class="p-3 text-xs bg-red-50 text-red-700 border border-red-200 rounded-lg font-medium animate-fade-in"
+        >
+          {{ errorMessage }}
+        </div>
+
+        <!-- Email input tracking section -->
+        <div>
+          <label class="block text-xs font-semibold tracking-wider text-[#705e52] uppercase mb-1.5"
+            >Email Address</label
+          >
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="name@example.com"
+            class="w-full px-4 py-2.5 bg-[#fdfcf7] border rounded-lg text-[#3e2a20] placeholder-[#b0a496] text-sm focus:outline-none focus:border-[#5c4033] focus:ring-1 focus:ring-[#5c4033] transition-all"
+            [ngClass]="
+              loginForm.get('email')?.touched && loginForm.get('email')?.invalid
+                ? 'border-red-300 ring-1 ring-red-300'
+                : 'border-[#dcd4c4]'
+            "
+          />
+        </div>
+
+        <!-- Password input tracking section -->
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <label class="block text-xs font-semibold tracking-wider text-[#705e52] uppercase"
+              >Password</label
+            >
+            <a
+              href="#"
+              class="text-[11px] text-[#8c6d53] hover:text-[#5c4033] hover:underline transition-colors"
+              >Forgot?</a
+            >
+          </div>
+          <input
+            type="password"
+            formControlName="password"
+            placeholder="••••••••"
+            class="w-full px-4 py-2.5 bg-[#fdfcf7] border rounded-lg text-[#3e2a20] placeholder-[#b0a496] text-sm focus:outline-none focus:border-[#5c4033] focus:ring-1 focus:ring-[#5c4033] transition-all"
+            [ngClass]="
+              loginForm.get('password')?.touched && loginForm.get('password')?.invalid
+                ? 'border-red-300 ring-1 ring-red-300'
+                : 'border-[#dcd4c4]'
+            "
+          />
+        </div>
+
+        <!-- Inline Remember Me Session Utility -->
+        <div class="flex items-center pt-1">
+          <input
+            id="rememberMe"
+            type="checkbox"
+            formControlName="rememberMe"
+            class="accent-[#5c4033] w-4 h-4 rounded border-[#dcd4c4] cursor-pointer"
+          />
+          <label for="rememberMe" class="ml-2 text-xs text-[#705e52] cursor-pointer select-none">
+            Keep this journal session active
+          </label>
+        </div>
+
+        <!-- Submission Trigger Action Button -->
+        <button
+          type="submit"
+          [disabled]="loginForm.invalid || isLoading"
+          class="w-full mt-2 py-3 bg-[#5c4033] text-[#fcfaf2] rounded-lg font-medium text-sm tracking-wider uppercase hover:bg-[#4a3228] active:bg-[#3e2a20] shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex justify-center items-center gap-2"
+        >
+          <span
+            *ngIf="isLoading"
+            class="w-4 h-4 border-2 border-[#fcfaf2] border-t-transparent rounded-full animate-spin"
+          ></span>
+          {{ isLoading ? 'Opening Log...' : 'Log In' }}
+        </button>
+      </form>
+
+      <!-- Visual Text Split Divider row -->
+      <div class="mt-6 relative flex py-1 items-center">
+        <div class="flex-grow border-t border-[#e6dfd3]"></div>
+        <span class="flex-shrink mx-4 text-xl font-serif text-[#b0a496] italic">or</span>
+        <div class="flex-grow border-t border-[#e6dfd3]"></div>
+      </div>
+
+      <!-- Sign up router switch action links footer -->
+      <div class="mt-2 space-y-3 mb-4 relative z-10">
+        <button
+          type="button"
+          class="w-full py-2.5 px-4 bg-[#fdfcf7] border border-[#dcd4c4] rounded-lg text-sm text-[#5c4033] font-medium flex items-center justify-center gap-2 hover:bg-[#f5f2e9] active:bg-[#ede8db] transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+              fill="#4285F4"
+            />
+            <path
+              fill="currentColor"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              fill="#34A853"
+            />
+            <path
+              fill="currentColor"
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+              fill="#FBBC05"
+            />
+            <path
+              fill="currentColor"
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.47 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+              fill="#EA4335"
+            />
+          </svg>
+          Continue with Google
+        </button>
+
+        <p class="text-center text-xs text-[#705e52]">
+          New to this workspace?
+          <a
+            routerLink="/signup"
+            class="font-bold text-[#8c6d53] hover:text-[#5c4033] hover:underline ml-1 transition-colors"
+            >Create a Journal</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT PAGE: Aesthetic Book / Journal Cover (Hidden on smaller screens) -->
+    <div
+      class="hidden lg:flex p-12 bg-[#faf7ef] flex-col justify-between relative border-l border-[#e6dfd3]"
+    >
+      <!-- Accent Top Corner Journal Grid markings -->
+      <div class="absolute top-6 left-6 text-xs font-mono text-[#b0a496]/40 select-none">
+        PAGE // 01
+      </div>
+
+      <!-- Minimalist Central Zen Typography Core Layout -->
+      <div class="my-auto text-center max-w-xs mx-auto space-y-4">
+        <span class="text-xs font-bold tracking-[0.25em] text-[#8c6d53] uppercase block"
+          >Mindful Framework</span
+        >
+        <div class="text-2xl font-serif italic text-[#3e2a20] leading-relaxed relative px-4">
+          “Simplicity is the ultimate sophistication of structure.”
+        </div>
+        <div class="w-8 h-[1px] bg-[#5c4033]/40 mx-auto mt-4"></div>
+        <span class="text-[11px] tracking-wider text-[#705e52] block font-medium"
+          >YORI DAILY DESIGN SYSTEM</span
+        >
+      </div>
+
+      <!-- Accent Base Branding Identification tags -->
+      <div
+        class="absolute bottom-6 right-8 text-[10px] tracking-widest font-sans uppercase text-[#b0a496]/70"
+      >
+        All Rights Reserved © 2026
+      </div>
+    </div>
+  </div>
+</div>
